@@ -49,7 +49,14 @@ const AddTFA = () => {
 
   function onChallenge(event) {
     event.preventDefault();
-    dispatch(challenge(otpChallenge.action, otpChallenge.login, otp));
+    dispatch(
+      challenge(
+        otpChallenge.action,
+        otpChallenge.login,
+        otp,
+        otpChallenge.signature,
+      ),
+    );
   }
 
   return (
